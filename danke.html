@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Danke für deine Bestellung – Order Now</title>
+<meta name="theme-color" content="#120a06">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥙</text></svg>">
+<link rel="preload" as="image" href="img/berlin.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow"></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+<main class="ty">
+  <div>
+    <h1>
+      <span class="w" style="--i:0">Danke</span>
+      <span class="w" style="--i:1">für</span>
+      <span class="w" style="--i:2">deine</span>
+      <span class="w hot" style="--i:3">Bestellung!</span>
+    </h1>
+    <p class="sub">Dein Kebab kommt <em>vielleicht</em>. Bis dahin: schau dir diesen wunderschönen Kebab an. 🥙<small>Thank you for your order. Your kebab might come. · Mulțumim! Poate vine și kebabul tău.</small></p>
+    <div class="frame"><img src="img/berlin.webp" alt="Ein wunderschöner Döner Kebab" width="900" height="600"></div>
+    <div class="track">
+      <span class="done">✓ Bezahlt ($14,587)</span>
+      <span class="done">✓ Zwiebel geschnitten</span>
+      <span class="maybe">… Lieferung (vielleicht)</span>
+    </div>
+    <a class="back" href="/">← Noch einen bestellen</a>
+  </div>
+</main>
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const c=document.getElementById('confetti'),e=['🥙','🧅','🌶️','🍅','🔥','💸'];
+  for(let i=0;i<40;i++){const s=document.createElement('i');s.textContent=e[i%e.length];
+    s.style.left=Math.random()*100+'vw';s.style.setProperty('--x',(Math.random()*30-15)+'vw');s.style.setProperty('--r',(Math.random()*720-360)+'deg');
+    s.style.animationDuration=(2.5+Math.random()*2.5)+'s';s.style.animationDelay=(Math.random()*1.2)+'s';c.appendChild(s)}
+}
+</script>
+</body>
+</html>
