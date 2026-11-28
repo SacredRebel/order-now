@@ -99,7 +99,7 @@ h1 .line>span{display:inline-block;transform:translateY(105%);animation:up .9s v
 
 /* marquee */
 .marquee{overflow:hidden;background:var(--forest);color:var(--cream);padding:16px 0;white-space:nowrap;border-block:1px solid rgba(217,167,46,.3)}
-.marquee div{display:inline-flex;gap:40px;padding-right:40px;animation:marq 34s linear infinite;font:italic 400 22px/1 var(--serif)}
+.marquee div{display:inline-flex;gap:40px;padding-right:40px;animation:marq 58s linear infinite;font:italic 400 22px/1 var(--serif)}
 .marquee b{font:700 12px/22px var(--sans);letter-spacing:.3em;color:var(--gold-light);font-style:normal}
 @keyframes marq{to{transform:translateX(-50%)}}
 
