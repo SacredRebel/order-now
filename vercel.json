@@ -1,4 +1,5 @@
 {
   "cleanUrls": true,
-  "headers": [{ "source": "/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }]
+  "redirects": [{ "source": "/danke", "destination": "/thank-you", "permanent": false }],
+  "headers": [{ "source": "/(img|brand|js)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }]
 }

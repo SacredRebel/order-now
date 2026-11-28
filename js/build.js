@@ -33,14 +33,17 @@
   const setCap = (t) => { cap.textContent = t; gsap.fromTo(cap, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .3, ease: 'power3.out' }); };
   const addLine = (name, price) => {
     const li = document.createElement('li');
-    li.innerHTML = `<span>${name}</span><b>${price ? fmt(price) : 'GRATIS'}</b>`;
+    li.innerHTML = `<span>${name}</span><b class="${price ? '' : 'free'}">${price ? fmt(price) : 'a gift'}</b>`;
     lines.appendChild(li);
     gsap.from(li, { opacity: 0, x: 16, duration: .35, ease: 'power3.out' });
     gsap.to(money, { v: money.v + price, duration: .6, ease: 'power2.out', onUpdate: () => (totalEl.textContent = fmt(money.v)) });
   };
-  const step = (tl, at, caption, name, price) => tl.call(() => { setCap(caption); addLine(name, price); }, null, at);
+  const phases = [...document.querySelectorAll('#journey li')];
+  const setPhase = (n) => phases.forEach((li, i) => li.classList.toggle('on', i < n));
+  const step = (tl, at, caption, name, price, phase) => tl.call(() => { setCap(caption); addLine(name, price); if (phase) setPhase(phase); }, null, at);
 
   gsap.to('#stripes', { x: -28, duration: .5, repeat: -1, ease: 'none' });
+  gsap.to('#halo', { rotation: 360, svgOrigin: '480 280', duration: 90, repeat: -1, ease: 'none' });
   gsap.to('#heat', { opacity: .6, duration: .9, repeat: -1, yoyo: true, ease: 'sine.inOut' });
 
   const sW = $('#sauceW'), sR = $('#sauceR');
@@ -50,15 +53,15 @@
 
   gsap.set('#knife', { x: 0, y: 110 });
   gsap.set('#stamp', { x: 640, y: 112, rotation: -14, transformOrigin: '50% 50%' });
-  gsap.set(sW, { strokeDasharray: lenW, strokeDashoffset: lenW });
-  gsap.set(sR, { strokeDasharray: lenR, strokeDashoffset: lenR });
+  gsap.set(sW, { strokeDasharray: lenW, strokeDashoffset: lenW, opacity: 0 });
+  gsap.set(sR, { strokeDasharray: lenR, strokeDashoffset: lenR, opacity: 0 });
   gsap.set(['#wrap', '#steam'], { opacity: 0 });
   const tl = gsap.timeline({ paused: true });
   tl.fromTo('#back', { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, duration: .6, ease: 'back.out(1.8)' }, 0)
     .fromTo(['#front', '#toast'], { y: 80, opacity: 0 }, { y: 0, opacity: (i) => (i ? .18 : 1), duration: .5, ease: 'power3.out' }, 0);
-  step(tl, 0, 'Schritt 1 · Frisches Brot. Pâine proaspătă. 🥖', 'Brot (Ehrensache)', 0);
+  step(tl, 0, 'Prepare · The sacred pita opens to receive.', 'Sacred pita', 0, 1);
 
-  step(tl, .8, 'Schritt 2 · Der Meister schneidet. Maestrul taie. 🔪', 'Fleisch, handgeschnitzt', 4999);
+  step(tl, .8, 'Prepare · The master carves with intention.', 'Flame-kissed meat, carved mindfully', 4999);
   tl.to('#knife', { y: 400, duration: .32, repeat: 5, yoyo: true, ease: 'sine.inOut' }, .8);
   shavings.forEach((s, i) => {
     const t = s.parentNode.transform.baseVal.consolidate().matrix;
@@ -70,31 +73,31 @@
   tl.to('#knife', { y: 110, duration: .3, ease: 'power3.out' }, 3);
 
   const seq = [
-    [3.2, 'Schritt 3 · Salat. Viel Salat. Salată multă. 🥬', 'Salat (bio, vielleicht)', 1250, lettuce],
-    [4.0, 'Schritt 4 · Tomaten. Roșii. Tomatoes. 🍅', 'Tomaten', 980, tomato],
-    [4.8, 'Schritt 5 · Rotkohl, natürlich. Varză roșie. 💜', 'Rotkohl', 777, cabbage],
-    [5.6, 'Schritt 6 · ZWIEBEL. Ceapă. Mit alles heißt mit alles. 🧅', 'Zwiebeln (extra)', 1337, onion],
+    [3.2, 'Experience · Greens for the heart chakra.', 'Heart-chakra lettuce', 1250, lettuce, 2],
+    [4.0, 'Experience · Tomatoes, ripe with root energy.', 'Root-chakra tomatoes', 980, tomato],
+    [4.8, 'Experience · Red cabbage to open the third eye.', 'Third-eye red cabbage', 777, cabbage],
+    [5.6, 'Experience · Onion. Peel back the layers of the self.', 'Onion (layers of the self)', 1337, onion],
   ];
-  seq.forEach(([at, c, n, p, arr]) => { step(tl, at, c, n, p); tl.fromTo(arr, drop(), { ...land }, at); });
+  seq.forEach(([at, c, n, p, arr, ph]) => { step(tl, at, c, n, p, ph); tl.fromTo(arr, drop(), { ...land }, at); });
 
-  step(tl, 6.5, 'Schritt 7 · Knoblauchsoße. Sos de usturoi. 🤍', 'Knoblauchsoße', 2500);
-  tl.to(sW, { strokeDashoffset: 0, duration: .9, ease: 'power2.inOut' }, 6.5);
-  step(tl, 7.5, 'Schritt 8 · Scharf? JA. Iute? DA. 🌶️', 'Scharfe Soße', 1844);
-  tl.to(sR, { strokeDashoffset: 0, duration: .8, ease: 'power2.inOut' }, 7.5);
-  step(tl, 8.4, 'Schritt 9 · Chiliflocken für den Mut. 🔥', 'Chiliflocken', 400);
+  step(tl, 6.5, 'Integrate · Garlic sauce, given unconditionally.', 'Unconditional garlic sauce', 2500, 3);
+  tl.set(sW, { opacity: 1 }, 6.5).to(sW, { strokeDashoffset: 0, duration: .9, ease: 'power2.inOut' }, 6.5);
+  step(tl, 7.5, 'Integrate · Hot sauce for the shadow work.', 'Shadow-work hot sauce', 1844);
+  tl.set(sR, { opacity: 1 }, 7.5).to(sR, { strokeDashoffset: 0, duration: .8, ease: 'power2.inOut' }, 7.5);
+  step(tl, 8.4, 'Integrate · Chili flakes of fierce awakening.', 'Kundalini chili flakes', 400);
   tl.fromTo(chili, { y: -360, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'power2.in', stagger: { each: .015, from: 'random' } }, 8.4);
 
-  step(tl, 9.3, 'Schritt 10 · Premium-Papier. Fertig. Gata. Done. ✨', 'Premium-Einwickelpapier', 500);
+  step(tl, 9.3, 'Embody · Wrapped in light, ready to materialize.', 'Light-body wrapping', 500, 4);
   tl.fromTo('#wrap', { y: 160, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'expo.out' }, 9.3)
     .fromTo('#stamp', { scale: 2.6, opacity: 0 }, { scale: 1, opacity: 1, duration: .28, ease: 'power4.in' }, 10)
     .to('#kebab', { keyframes: { x: [-10, 9, -6, 4, 0] }, duration: .35, ease: 'none' }, 10.28)
-    .call(() => { setCap('MIT ALLES. Nur $14,587. Jetzt bestellen! 👇'); document.getElementById('build').classList.add('done'); }, null, 10.4)
+    .call(() => { setCap('Activated. Mit alles. Your kebab awaits.'); document.getElementById('ceremony').classList.add('done'); }, null, 10.4)
     .to('#steam', { opacity: .55, duration: .4 }, 10.4);
   gsap.to('#steam path', { y: -18, duration: 1.4, repeat: -1, yoyo: true, ease: 'sine.inOut', stagger: .25 });
 
-  const reset = () => { lines.innerHTML = ''; money.v = 0; totalEl.textContent = '$0'; document.getElementById('build').classList.remove('done'); };
+  const reset = () => { lines.innerHTML = ''; money.v = 0; totalEl.textContent = '$0'; document.getElementById('ceremony').classList.remove('done'); setPhase(0); };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { tl.progress(1); return; }
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { tl.play(); io.disconnect(); } }, { threshold: .4 });
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { tl.play(); io.disconnect(); } }, { threshold: .35 });
   io.observe($('.scene'));
   $('#replay').addEventListener('click', () => { reset(); tl.restart(); });
 })();

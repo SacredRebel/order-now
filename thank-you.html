@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thank you · LightBody Love — The Divine Kebab</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fff9ec">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Lato:wght@400;700;900&display=swap">
+<link rel="preload" as="image" href="img/berlin.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="ty" id="ty">
+  <img class="mark fade" style="--d:0s" src="brand/symbol.svg" alt="LightBody Love">
+  <p class="eyebrow fade" style="--d:.1s">Order received · $14,587</p>
+  <h1 style="margin-top:14px">
+    <span class="line"><span style="--i:0">Thank you for your order.</span></span>
+    <span class="line"><span style="--i:1"><em>Your divine kebab is in front of you.</em></span></span>
+  </h1>
+  <p class="lead fade" style="--d:.6s">You just have to tap in.</p>
+
+  <button class="altar fade" style="--d:.8s" id="altar" type="button" aria-label="Tap in to receive your kebab">
+    <div class="rays"></div>
+    <img class="geo" src="brand/symbol.svg" alt="">
+    <div class="aura"></div>
+    <i class="ring"></i><i class="ring r2"></i><i class="ring r3"></i>
+    <figure class="plate"><img src="img/berlin.webp" alt="Your divine kebab" width="900" height="600"></figure>
+    <span class="veil"><span>Tap in</span>to receive</span>
+  </button>
+
+  <div class="aho" aria-live="polite">
+    <h2>Aho. Namaste. 🙏</h2>
+    <p>Materialization complete. Mit alles. Cu de toate. Enjoy, seeker.</p>
+  </div>
+  <a class="btn ghost back" href="/">✧ Order another awakening</a>
+</main>
+<div class="flash" id="flash"></div>
+<script>
+(() => {
+  const altar = document.getElementById('altar'), ty = document.getElementById('ty'), flash = document.getElementById('flash');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  altar.addEventListener('click', () => {
+    if (altar.classList.contains('open')) return;
+    altar.classList.add('open'); ty.classList.add('tapped'); navigator.vibrate?.([20, 60, 40]);
+    if (calm) return;
+    flash.classList.add('go');
+    const r = altar.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    for (let i = 0; i < 36; i++) {
+      const m = document.createElement('i'); m.className = 'mote';
+      m.style.left = cx + 'px'; m.style.top = cy + 'px';
+      document.body.appendChild(m);
+      const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * Math.min(innerWidth, 520) * .6;
+      m.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d}px)) scale(.3)`, opacity: 0 }],
+        { duration: 900 + Math.random() * 700, easing: 'cubic-bezier(0.23,1,0.32,1)', fill: 'forwards' }).onfinish = () => m.remove();
+    }
+  });
+})();
+</script>
+</body>
+</html>
