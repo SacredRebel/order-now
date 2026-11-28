@@ -242,8 +242,9 @@
   document.querySelectorAll('.order').forEach(btn => btn.addEventListener('click', () => {
     if (ov.classList.contains('on')) return;
     btn.disabled = true; ov.classList.add('on'); navigator.vibrate?.(30);
-    steps.forEach((s, i) => setTimeout(() => (step.textContent = s), i * 780));
-    setTimeout(() => (location.href = 'thank-you'), 4000);
+    const k = 1 / (window.__ts || 1);
+    steps.forEach((s, i) => setTimeout(() => (step.textContent = s), i * 780 * k));
+    setTimeout(() => (location.href = 'thank-you'), 4000 * k);
   }));
   addEventListener('pageshow', e => { if (e.persisted) { ov.classList.remove('on'); document.querySelectorAll('.order').forEach(b => (b.disabled = false)); } });
 })();

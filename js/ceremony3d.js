@@ -391,12 +391,14 @@ export async function start(host) {
     if (go !== playing) { playing = go; go ? tl.play() : tl.pause(); }
   };
   const clock = new THREE.Clock();
+  let T = 0;
   const target = new THREE.Vector3();
   gsap.ticker.add(() => {
-    const dt = Math.min(clock.getDelta(), .05);
+    const dt = Math.min(clock.getDelta(), .05) * (window.__ts || 1);
+    T += dt;
     check();
     if (!visible || document.hidden) return;
-    const t = clock.elapsedTime;
+    const t = T;
     spit.rotation.y += dt * .9;
     fire.intensity = 12 + Math.sin(t * 9) * 1.5 + Math.sin(t * 23) * 1;
     heatGlow.material.opacity = .7 + Math.sin(t * 3) * .1;
