@@ -58,6 +58,74 @@
   </div>
 </main>
 
+<section class="build" id="build">
+  <h2>So entsteht dein <span>$14,587</span> Kebab</h2>
+  <p class="cap" id="cap">Scroll… der Meister ist bereit. 👨‍🍳</p>
+  <div class="build-grid">
+    <div class="scene">
+      <svg id="kebab" viewBox="0 0 760 520" role="img" aria-label="Animation: ein Döner wird zusammengebaut">
+        <defs>
+          <linearGradient id="meatG" x1="0" x2="1"><stop offset="0" stop-color="#5a230b"/><stop offset=".45" stop-color="#b8571f"/><stop offset=".6" stop-color="#d9763a"/><stop offset="1" stop-color="#4a1c08"/></linearGradient>
+          <linearGradient id="breadG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c879"/><stop offset="1" stop-color="#c98a3a"/></linearGradient>
+          <linearGradient id="backG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2ad5c"/><stop offset="1" stop-color="#f6d79a"/></linearGradient>
+          <radialGradient id="heatG"><stop offset="0" stop-color="#ffcf5a"/><stop offset=".5" stop-color="#ff5a1f"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+          <clipPath id="coneClip"><path d="M95 92 Q150 70 205 92 L188 418 Q150 432 112 418 Z"/></clipPath>
+        </defs>
+
+        <ellipse id="heat" cx="150" cy="255" rx="140" ry="220" fill="url(#heatG)" opacity=".35"/>
+        <line x1="150" y1="30" x2="150" y2="470" stroke="#8a8f99" stroke-width="8" stroke-linecap="round"/>
+        <g clip-path="url(#coneClip)">
+          <rect x="80" y="60" width="140" height="380" fill="url(#meatG)"/>
+          <g id="stripes" opacity=".35">
+            <rect x="60" y="60" width="10" height="380" fill="#2a0e03"/><rect x="88" y="60" width="10" height="380" fill="#2a0e03"/><rect x="116" y="60" width="10" height="380" fill="#2a0e03"/><rect x="144" y="60" width="10" height="380" fill="#2a0e03"/><rect x="172" y="60" width="10" height="380" fill="#2a0e03"/><rect x="200" y="60" width="10" height="380" fill="#2a0e03"/><rect x="228" y="60" width="10" height="380" fill="#2a0e03"/>
+          </g>
+          <rect x="80" y="60" width="140" height="380" fill="url(#meatG)" opacity=".25"/>
+        </g>
+        <ellipse cx="150" cy="474" rx="70" ry="12" fill="#5c626c"/>
+
+        <g id="knife">
+          <path d="M210 0 L330 -6 Q340 0 330 6 L210 8 Z" fill="#dfe4ea"/>
+          <rect x="330" y="-7" width="70" height="15" rx="6" fill="#1b1b1b"/>
+        </g>
+
+        <path id="back" d="M340 330 Q340 222 480 222 Q620 222 620 330 Z" fill="url(#backG)" stroke="#b67a32" stroke-width="3"/>
+        <g id="lettuce"></g>
+        <g id="meat"></g>
+        <g id="tomato"></g>
+        <g id="cabbage"></g>
+        <g id="onion"></g>
+        <path id="sauceW" d="M362 282 L390 258 L418 292 L446 256 L474 294 L502 258 L530 292 L558 258 L586 288 L604 266" fill="none" stroke="#fff8ef" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="sauceR" d="M370 268 Q400 300 430 270 T490 270 T550 272 T600 280" fill="none" stroke="#e3262b" stroke-width="7" stroke-linecap="round"/>
+        <g id="chili"></g>
+        <path id="front" d="M326 318 Q480 300 634 318 Q640 440 480 452 Q320 440 326 318 Z" fill="url(#breadG)" stroke="#a96c25" stroke-width="3"/>
+        <g id="toast" opacity=".18"><path d="M370 360 l20 -10 M420 380 l24 -12 M480 368 l22 -10 M540 384 l20 -10 M580 352 l18 -8" stroke="#6b3a0e" stroke-width="5" stroke-linecap="round"/></g>
+        <g id="wrap">
+          <path d="M310 360 L330 344 L350 360 L370 344 L390 360 L410 344 L430 360 L450 344 L470 360 L490 344 L510 360 L530 344 L550 360 L570 344 L590 360 L610 344 L630 360 L650 344 L656 470 L304 470 Z" fill="#f6f0e6"/>
+          <text x="480" y="420" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="34" fill="#e3262b" letter-spacing="2">ORDER NOW</text>
+          <text x="480" y="448" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="14" fill="#c2411a">premium döner · since never</text>
+        </g>
+        <g id="steam" fill="none" stroke="#fff4e6" stroke-width="5" stroke-linecap="round" opacity="0">
+          <path d="M430 210 q-14 -24 0 -48 t0 -48"/><path d="M480 196 q-14 -24 0 -48 t0 -48"/><path d="M530 210 q-14 -24 0 -48 t0 -48"/>
+        </g>
+        <g id="stamp" opacity="0">
+          <circle cx="0" cy="0" r="70" fill="none" stroke="#e3262b" stroke-width="7"/>
+          <circle cx="0" cy="0" r="58" fill="none" stroke="#e3262b" stroke-width="2"/>
+          <text y="-6" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="24" fill="#e3262b">MIT</text>
+          <text y="24" text-anchor="middle" font-family="Arial Black,sans-serif" font-size="24" fill="#e3262b">ALLES ✓</text>
+        </g>
+        <g id="flying"></g>
+      </svg>
+    </div>
+    <aside class="receipt">
+      <div class="r-head">🧾 RECHNUNG · FACTURĂ</div>
+      <ul id="lines"></ul>
+      <div class="r-total"><span>TOTAL</span><strong id="total">$0</strong></div>
+      <button class="replay" id="replay" type="button">↻ Nochmal bauen</button>
+    </aside>
+  </div>
+  <div class="build-cta"><button class="order" type="button">Order now · $14,587</button></div>
+</section>
+
 <section class="gallery">
   <h2>Die Kollektion 2026</h2>
   <div class="grid">
@@ -91,13 +159,15 @@
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.card').forEach(c=>io.observe(c));
-const btn=document.getElementById('order'),ov=document.getElementById('overlay'),step=document.getElementById('step');
+const ov=document.getElementById('overlay'),step=document.getElementById('step');
 const steps=['Kreditwürdigkeit wird geprüft…','Niere wird bewertet… 🫘','Contactăm banca ta…','Extra Zwiebel wird hinzugefügt…','Zahlung: 14.587 $ ✓'];
-btn.addEventListener('click',()=>{
+document.querySelectorAll('.order').forEach(btn=>btn.addEventListener('click',()=>{
   btn.disabled=true;ov.classList.add('on');
   steps.forEach((s,i)=>setTimeout(()=>step.textContent=s,i*750));
   setTimeout(()=>location.href='danke',3800);
-});
+}));
 </script>
+<script src="js/gsap.min.js" defer></script>
+<script src="js/build.js" defer></script>
 </body>
 </html>
