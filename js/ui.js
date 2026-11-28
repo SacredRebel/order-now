@@ -6,6 +6,7 @@ window.CeremonyUI = (() => {
   const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
   const setCap = (t) => { cap.textContent = t; gsap.fromTo(cap, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .3, ease: 'power3.out' }); };
   const addLine = (name, price) => {
+    if ([...lines.children].some((li) => li.firstElementChild.textContent === name)) return;
     const li = document.createElement('li');
     li.innerHTML = `<span>${name}</span><b class="${price ? '' : 'free'}">${price ? fmt(price) : 'a gift'}</b>`;
     lines.appendChild(li);
@@ -35,5 +36,6 @@ window.CeremonyUI = (() => {
     if (target) new IntersectionObserver(([e]) => (e.isIntersecting ? tl.play() : tl.pause()), { threshold: .35 }).observe(target);
     $('#replay').addEventListener('click', again);
   };
-  return { STEPS, steps, finish, reset, loop };
+  const snapTotal = () => { gsap.killTweensOf(money); money.v = Object.values(STEPS).reduce((s, x) => s + x[3], 0); totalEl.textContent = fmt(money.v); };
+  return { STEPS, steps, finish, reset, loop, snapTotal };
 })();

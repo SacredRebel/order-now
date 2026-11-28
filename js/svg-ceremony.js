@@ -1,4 +1,5 @@
 window.startSVGCeremony = () => {
+  if (window.__svgCeremonyRan) return; window.__svgCeremonyRan = true;
   const NS = 'http://www.w3.org/2000/svg';
   const $ = (s) => document.querySelector(s);
   let seed = 7;
@@ -73,6 +74,6 @@ window.startSVGCeremony = () => {
   UI.finish(tl, 10.4);
   gsap.to('#steam path', { y: -18, duration: 1.4, repeat: -1, yoyo: true, ease: 'sine.inOut', stagger: .25 });
 
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { tl.progress(1); return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { tl.progress(1); UI.snapTotal(); return; }
   UI.loop(tl, $('.scene'));
 };

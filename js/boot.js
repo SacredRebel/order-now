@@ -5,8 +5,10 @@
   if (calm || !gl) return window.startSVGCeremony();
   scene.classList.add('is3d');
   const fallback = (err) => { console.error(err); scene.classList.remove('is3d'); scene.querySelector('canvas')?.remove(); window.startSVGCeremony(); };
+  let started = false;
   const io = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
+    if (!e.isIntersecting || started) return;
+    started = true;
     io.disconnect();
     import('./ceremony3d.js').then((m) => m.start(scene)).catch(fallback);
   }, { rootMargin: '700px 0px' });
